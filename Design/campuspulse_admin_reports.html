@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPulse — Admin Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E07A2B',
+        'success': '#0D7A5F',
+        'warning': '#B45309',
+        'light-primary': '#005F49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D7A5F',
+        'light-on-primary-container': '#A8FFDF',
+        'light-secondary': '#974900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF9242',
+        'light-on-secondary-container': '#6B3100',
+        'light-tertiary': '#873D33',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A55449',
+        'light-on-tertiary-container': '#FFE9E5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAF7',
+        'light-on-background': '#171D1B',
+        'light-surface': '#F5FAF7',
+        'light-surface-dim': '#D6DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5F2',
+        'light-surface-container': '#EAEFEC',
+        'light-surface-container-high': '#E4E9E6',
+        'light-surface-container-highest': '#DEE4E1',
+        'light-on-surface': '#171D1B',
+        'light-surface-variant': '#D9E5DE',
+        'light-on-surface-variant': '#3E4944',
+        'light-outline': '#6E7A74',
+        'light-outline-variant': '#BDC9C2',
+        'light-inverse-surface': '#2C3230',
+        'light-inverse-on-surface': '#EDF2EF',
+        'dark-primary': '#7CD8B8',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#0D7A5F',
+        'dark-on-primary-container': '#A8FFDF',
+        'dark-secondary': '#FFB688',
+        'dark-on-secondary': '#512400',
+        'dark-secondary-container': '#B15600',
+        'dark-on-secondary-container': '#FFF2EB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0F1413',
+        'dark-on-background': '#DEE4E1',
+        'dark-surface': '#0F1413',
+        'dark-surface-container-lowest': '#0A0F0E',
+        'dark-surface-container-low': '#171D1B',
+        'dark-surface-container': '#1B211F',
+        'dark-surface-container-high': '#262B29',
+        'dark-on-surface': '#DEE4E1',
+        'dark-on-surface-variant': '#BDC9C2',
+        'dark-outline': '#88938D',
+        'dark-outline-variant': '#3E4944',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navbar with Brand, Role-Contextual Tabs, and Corner Role + User ID Dropdowns -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+
+        <!-- Left: Brand + Primary Navigation -->
+        <div class="flex items-center gap-gutter-lg min-w-0">
+          <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">CampusPulse</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-light-on-surface-variant leading-tight">events_db</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <button id="nav-discover-btn" type="button" onclick="setActiveTab(&#39;discover&#39;)" class="px-3 py-1.5 rounded text-label-lg font-label text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Discover Events</span>
+            </button>
+            <button id="nav-admin-btn" type="button" onclick="setActiveTab(&#39;admin&#39;)" class="px-3 py-1.5 rounded text-label-lg font-label bg-light-surface-variant text-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Campus Reports</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Corner: Role Switcher Dropdown + Database User ID Dropdown -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Corner Dropdown 1: Role Switcher -->
+          <div class="flex flex-col">
+            <label for="role-switcher" class="sr-only">Switch Role</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-sm text-light-primary absolute left-2.5 pointer-events-none" aria-hidden="true">badge</span>
+              <select id="role-switcher" aria-label="Switch Role" onchange="handleRoleChange(this.value)" class="pl-8 pr-8 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md focus:border-light-primary focus:ring-1 focus:ring-light-primary cursor-pointer">
+                <option value="student">Role: Student</option>
+                <option value="organizer">Role: Organizer</option>
+                <option value="admin" selected>Role: Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Corner Dropdown 2: Database User ID Selector -->
+          <div class="flex flex-col">
+            <label for="user-id-switcher" class="sr-only">Select Database User ID</label>
+            <div class="relative flex items-center">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Database synced" class="w-2 h-2 rounded-full bg-success absolute left-2.5 pointer-events-none"></span>
+              <select id="user-id-switcher" aria-label="Select Database User ID" onchange="handleUserChange(this.value)" class="pl-6 pr-8 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary cursor-pointer max-w-[230px]">
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Active Context Strip -->
+      <section aria-label="Active session context" class="flex flex-wrap items-center justify-between gap-gutter-md px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Active User:</span>
+            <span id="context-user-email" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">dean.analytics@campus.edu</span>
+            <span id="context-user-uuid" data-design-text-token="mono-xs" class="font-mono text-mono-xs px-2 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant">usr_900d1f77</span>
+          </div>
+          <span class="hidden sm:inline text-light-outline-variant">|</span>
+          <p id="context-role-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Admin mode: monitor campus-wide event capacity, registrations, and user engagement.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="api-status-pill" data-design-text-token="mono-xs" class="font-mono text-mono-xs px-2.5 py-1 rounded-full bg-light-surface-variant text-light-primary">
+            GET /api/events · 200 OK
+          </span>
+        </div>
+      </section>
+
+      <!-- Admin Reports Header -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Campus Event Reports</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Live database telemetry across <span class="font-mono text-mono-xs">events</span>, <span class="font-mono text-mono-xs">registrations</span>, and <span class="font-mono text-mono-xs">users</span>.
+          </p>
+        </div>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showToast(&#39;Report snapshot refreshed from database&#39;, &#39;GET /api/events · 200 OK&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Refresh Telemetry</span>
+        </button>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section aria-label="Key metrics" id="admin-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></section>
+
+      <!-- Event Capacity & Registration Breakdown Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <header class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Event Capacity &amp; Registration Breakdown</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Aggregated registration counts per event UUID and owning organizer.</p>
+          </div>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Event Title</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Event ID</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Organizer ID</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Fill Rate</th>
+                <th class="px-6 py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-report-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Role Distribution Summary -->
+      <section aria-label="Database user roles" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-md text-light-on-surface-variant">Students</span>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums">3</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Register Only</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-md text-light-on-surface-variant">Organizers</span>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums">2</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Create + Register</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-md text-light-on-surface-variant">Admins</span>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums">1</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Reports Access</span>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Toast Notification Bar -->
+    <div id="toast-container" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  </div>
+
+  <script>
+    const dbUsers = [
+      { id: 'usr_104a8b2c', email: 'maya.lin@campus.edu', role: 'student' },
+      { id: 'usr_209f4e11', email: 'liam.patel@campus.edu', role: 'student' },
+      { id: 'usr_512d3a08', email: 'sofia.chen@campus.edu', role: 'student' },
+      { id: 'usr_318c7d90', email: 'robotics.club@campus.edu', role: 'organizer' },
+      { id: 'usr_442a9e05', email: 'design.guild@campus.edu', role: 'organizer' },
+      { id: 'usr_900d1f77', email: 'dean.analytics@campus.edu', role: 'admin' }
+    ];
+
+    const dbEvents = [
+      { id: 'evt_9a4f21c0', organizer_id: 'usr_318c7d90', title: 'AI & Robotics 24h Hackathon', capacity: 120, count: 107, status: 'open' },
+      { id: 'evt_4b12e89d', organizer_id: 'usr_442a9e05', title: 'Spring Product Design Jam', capacity: 45, count: 39, status: 'open' },
+      { id: 'evt_7c33d01a', organizer_id: 'usr_442a9e05', title: 'Quad Acoustic & Indie Night', capacity: 200, count: 143, status: 'open' },
+      { id: 'evt_2f88a54e', organizer_id: 'usr_318c7d90', title: 'Distributed Systems Symposium', capacity: 80, count: 54, status: 'open' }
+    ];
+
+    let activeUserId = 'usr_900d1f77';
+
+    function populateUserDropdown() {
+      const select = document.getElementById('user-id-switcher');
+      select.innerHTML = '';
+      dbUsers.forEach(user => {
+        const opt = document.createElement('option');
+        opt.value = user.id;
+        opt.textContent = `${user.id} (${user.role})`;
+        if (user.id === activeUserId) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function handleRoleChange(role) {
+      const match = dbUsers.find(u => u.role === role);
+      if (match) {
+        activeUserId = match.id;
+        populateUserDropdown();
+        document.getElementById('context-user-email').textContent = match.email;
+        document.getElementById('context-user-uuid').textContent = match.id;
+      }
+      showToast(`Role switched to ${role}`, `Role: ${role}`);
+    }
+
+    function handleUserChange(userId) {
+      activeUserId = userId;
+      const u = dbUsers.find(usr => usr.id === userId);
+      if (u) {
+        document.getElementById('context-user-email').textContent = u.email;
+        document.getElementById('context-user-uuid').textContent = u.id;
+        document.getElementById('role-switcher').value = u.role;
+      }
+      showToast(`Active user_id set to ${userId}`, 'GET /api/events · 200 OK');
+    }
+
+    function setActiveTab(tab) {
+      showToast(`Viewing ${tab} report`, 'GET /api/events · 200 OK');
+    }
+
+    function renderAdminReports() {
+      const totalEvents = dbEvents.length;
+      const totalCapacity = dbEvents.reduce((acc, e) => acc + e.capacity, 0);
+      const totalRegs = dbEvents.reduce((acc, e) => acc + e.count, 0);
+      const fillRate = Math.round((totalRegs / totalCapacity) * 100);
+
+      const kpis = [
+        { label: 'Total Events', value: totalEvents, sub: 'Active in events table' },
+        { label: 'Total Registrations', value: totalRegs, sub: 'Confirmed spots across campus' },
+        { label: 'Avg. Capacity Fill', value: `${fillRate}%`, sub: `${totalCapacity - totalRegs} open seats remaining` },
+        { label: 'Database Users', value: dbUsers.length, sub: 'Students, Organizers & Admins' }
+      ];
+
+      document.getElementById('admin-kpi-grid').innerHTML = kpis.map(k => `
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">${k.label}</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">${k.value}</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${k.sub}</span>
+        </article>
+      `).join('');
+
+      document.getElementById('admin-report-tbody').innerHTML = dbEvents.map(evt => {
+        const pct = Math.round((evt.count / evt.capacity) * 100);
+        return `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-6 py-3.5 font-title text-title-sm text-light-on-surface">${evt.title}</td>
+            <td class="px-6 py-3.5 font-mono text-mono-xs text-light-on-surface-variant">${evt.id}</td>
+            <td class="px-6 py-3.5 font-mono text-mono-xs text-light-on-surface-variant">${evt.organizer_id}</td>
+            <td class="px-6 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-24 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full ${pct >= 80 ? 'bg-accent' : 'bg-light-primary'}" style="width: ${pct}%"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface tabular-nums">${evt.count}/${evt.capacity} (${pct}%)</span>
+              </div>
+            </td>
+            <td class="px-6 py-3.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">${evt.status}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function showToast(message, apiNote) {
+      if (apiNote) document.getElementById('api-status-pill').textContent = apiNote;
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-md border shadow-lg flex flex-col gap-0.5 bg-light-inverse-surface text-light-inverse-on-surface border-light-outline-variant';
+      toast.innerHTML = `<span class="font-label text-label-md">${message}</span>${apiNote ? `<span class="font-mono text-mono-xs opacity-85">${apiNote}</span>` : ''}`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    populateUserDropdown();
+    renderAdminReports();
+  </script>
+
+
+</body></html>
